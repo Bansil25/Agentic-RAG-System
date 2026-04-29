@@ -1,0 +1,57 @@
+[project]
+name = "agentic-rag-system"
+version = "0.1.0"
+description = "Production Agentic RAG system for arXiv papers"
+requires-python = ">=3.12"
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+
+    # OpenSearch client
+    "opensearch-py>=2.4.2",
+
+    # PostgreSQL
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.9",
+
+    # Data validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+
+    # HTTP client
+    "httpx>=0.26.0",
+    "requests>=2.31.0",
+
+    # Notebooks
+    "jupyter>=1.0.0",
+    "ipykernel>=6.29.0",
+
+    # Data processing
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+
+    # Environment variables
+    "python-dotenv>=1.0.0",
+
+    # LangChain + LangGraph (Week 7)
+    "langchain>=0.1.0",
+    "langgraph>=0.0.26",
+
+    # Redis (Week 6)
+    "redis>=5.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
